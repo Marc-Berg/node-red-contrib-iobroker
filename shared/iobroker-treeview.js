@@ -53,45 +53,45 @@
     const cache = new Map();
     
     function injectStyles() {
-        if (document.getElementById('iob-shared-styles-v2-1')) return;
+        if (document.getElementById('iob-shared-styles-v2-2')) return;
         
         const style = document.createElement('style');
-        style.id = 'iob-shared-styles-v2-1';
+        style.id = 'iob-shared-styles-v2-2';
         style.textContent = `
-            .iob-container { height: 320px; overflow-y: auto; border: 1px solid #ccc; border-radius: 4px; background: #fafafa; display: none; position: relative; }
+            .iob-container { height: 320px; overflow-y: auto; border: 1px solid var(--red-ui-form-input-border-color, #ccc); border-radius: 4px; background: var(--red-ui-form-input-background, #fafafa); color: var(--red-ui-primary-text-color, #333); display: none; position: relative; }
             .iob-content { padding: 4px; }
             .iob-item { height: ${CONFIG.ITEM_HEIGHT}px; display: flex; align-items: center; padding: 0 8px; cursor: pointer; white-space: nowrap; border-radius: 3px; transition: background-color 0.15s ease; user-select: none; font-family: Monaco, monospace; font-size: 13px; margin-bottom: 1px; }
-            .iob-item:hover { background-color: #e8f4f8; }
-            .iob-item.selected { background-color: #d4edda; border-left: 3px solid #28a745; }
-            .iob-item.selected.folder { background-color: #fff3cd; border-left: 3px solid #ffc107; }
+            .iob-item:hover { background-color: var(--red-ui-tertiary-background, #e8f4f8); }
+            .iob-item.selected { background-color: var(--red-ui-secondary-background, #d4edda); border-left: 3px solid #28a745; }
+            .iob-item.selected.folder { background-color: var(--red-ui-secondary-background, #fff3cd); border-left: 3px solid #ffc107; }
             .iob-item.folder { font-weight: 500; }
-            .iob-item.match { background-color: #fff3cd; border-left: 2px solid #ffc107; }
-            .iob-item.path { background-color: #f8f9fa; border-left: 1px solid #dee2e6; }
+            .iob-item.match { background-color: var(--red-ui-tertiary-background, #fff3cd); border-left: 2px solid #ffc107; }
+            .iob-item.path { background-color: var(--red-ui-secondary-background, #f8f9fa); border-left: 1px solid var(--red-ui-secondary-border-color, #dee2e6); }
             .iob-icon { display: inline-flex; width: 18px; height: 18px; align-items: center; justify-content: center; margin-right: 6px; font-size: 12px; flex-shrink: 0; }
             .iob-label { flex: 1; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-            .iob-label mark { background-color: #ffeb3b; padding: 1px 3px; border-radius: 2px; font-weight: bold; color: #333; }
-            .iob-search { width: 100%; padding: 8px 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; margin-bottom: 8px; }
+            .iob-label mark { background-color: #d6b800; padding: 1px 3px; border-radius: 2px; font-weight: bold; color: #111; }
+            .iob-search { width: 100%; padding: 8px 12px; border: 1px solid var(--red-ui-form-input-border-color, #ddd); border-radius: 4px; background: var(--red-ui-form-input-background, #fff); color: var(--red-ui-form-input-color, var(--red-ui-primary-text-color, #333)); font-size: 14px; margin-bottom: 8px; }
             .iob-search:focus { outline: none; border-color: #4CAF50; box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2); }
             .iob-info { display: inline; margin-left: 15px; padding: 2px 8px; background-color: #d1ecf1; border: 1px solid #bee5eb; border-radius: 3px; font-size: 12px; color: #0c5460; font-family: Monaco, monospace; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; }
             .iob-info.folder { background-color: #fff3cd; border-color: #ffeaa7; color: #856404; }
-            .iob-actions { display: flex; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid #dee2e6; justify-content: space-between; align-items: center; }
+            .iob-actions { display: flex; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--red-ui-secondary-border-color, #dee2e6); justify-content: space-between; align-items: center; }
             .iob-actions .iob-buttons-group { display: flex; gap: 8px; }
             .iob-status { padding: 4px 8px; border-radius: 3px; font-size: 11px; font-weight: 500; display: inline-block; flex-shrink: 0; }
             .iob-status.success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
             .iob-status.info { background-color: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
             .iob-status.error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
             .iob-buttons { display: flex; gap: 8px; margin-top: 5px; }
-            .iob-btn { padding: 6px 12px; border: 1px solid #ddd; border-radius: 4px; background: white; cursor: pointer; font-size: 12px; transition: all 0.2s ease; }
-            .iob-btn:hover { background: #f8f9fa; border-color: #adb5bd; }
+            .iob-btn { padding: 6px 12px; border: 1px solid var(--red-ui-form-input-border-color, #ddd); border-radius: 4px; background: var(--red-ui-secondary-background, white); color: var(--red-ui-primary-text-color, #333); cursor: pointer; font-size: 12px; transition: all 0.2s ease; }
+            .iob-btn:hover { background: var(--red-ui-tertiary-background, #f8f9fa); border-color: var(--red-ui-primary-border-color, #adb5bd); }
             .iob-btn.primary { background: #007bff; color: white; border-color: #007bff; }
             .iob-btn.primary:hover { background: #0056b3; }
             .iob-btn.success { background: #28a745; color: white; border-color: #28a745; }
             .iob-btn.success:hover { background: #1e7e34; }
             .iob-btn:disabled { background: #6c757d; border-color: #6c757d; cursor: not-allowed; opacity: 0.6; }
-            .iob-stats { font-size: 11px; color: #6c757d; margin-top: 4px; font-style: italic; }
-            .iob-empty { padding: 40px 20px; text-align: center; color: #666; font-style: italic; background: #f8f9fa; border-radius: 4px; margin: 20px; }
+            .iob-stats { font-size: 11px; color: var(--red-ui-secondary-text-color, #6c757d); margin-top: 4px; font-style: italic; }
+            .iob-empty { padding: 40px 20px; text-align: center; color: var(--red-ui-secondary-text-color, #666); font-style: italic; background: var(--red-ui-secondary-background, #f8f9fa); border-radius: 4px; margin: 20px; }
             .wildcard-disabled { opacity: 0.6; }
-            .wildcard-disabled label { color: #999 !important; }
+            .wildcard-disabled label { color: var(--red-ui-tertiary-text-color, var(--red-ui-secondary-text-color, #999)) !important; }
             .wildcard-disabled input:disabled { opacity: 0.5; cursor: not-allowed; }
         `;
         document.head.appendChild(style);

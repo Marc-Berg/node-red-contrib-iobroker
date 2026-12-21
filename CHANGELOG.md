@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.3] - 2026-12-22
+
+### **Improved**
+- Updated TreeView, editor tabs, and helper text to use Node-RED theme colors for readable light and dark editor themes
+
+### **Changed**
+- Updated `ws` to 8.23.4 and `semver` to 7.8.6, including patched Express 4 transitive dependencies
+
 ## [1.5.2] - 2026-10-21
 
 ### **Fixed**

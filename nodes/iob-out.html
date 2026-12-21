@@ -8,7 +8,7 @@ function loadSharedTreeView() {
         }
         
     const script = document.createElement('script');
-    script.src = 'iobroker/shared/iobroker-treeview.js?v=1.3.0';
+    script.src = 'iobroker/shared/iobroker-treeview.js?v=1.3.1';
         script.async = true;
         
         script.onload = () => {
@@ -341,8 +341,8 @@ RED.nodes.registerType('iobout', {
             padding: 0;
             margin: 0 0 15px 0;
             display: flex;
-            border-bottom: 2px solid #ddd;
-            background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+            border-bottom: 2px solid var(--red-ui-secondary-border-color, #ddd);
+            background: var(--red-ui-secondary-background, #f8f9fa);
             border-radius: 6px 6px 0 0;
         }
         
@@ -351,8 +351,9 @@ RED.nodes.registerType('iobout', {
             text-align: center;
             cursor: pointer;
             padding: 12px 8px;
-            background: #f8f9fa;
-            border-right: 1px solid #ddd;
+            background: var(--red-ui-secondary-background, #f8f9fa);
+            color: var(--red-ui-primary-text-color, #333);
+            border-right: 1px solid var(--red-ui-secondary-border-color, #ddd);
             transition: all 0.2s ease;
             font-weight: 500;
             font-size: 13px;
@@ -368,11 +369,11 @@ RED.nodes.registerType('iobout', {
         }
         
         .node-config-tabs li:hover {
-            background: #e2e6ea;
+            background: var(--red-ui-tertiary-background, #e2e6ea);
         }
         
         .node-config-tabs li.active {
-            background: white;
+            background: var(--red-ui-primary-background, white);
             color: #007bff;
             border-bottom: 2px solid #007bff;
             font-weight: 600;
@@ -393,17 +394,17 @@ RED.nodes.registerType('iobout', {
         .tab-section {
             margin-bottom: 20px;
             padding: 15px;
-            background: #f8f9fa;
+            background: var(--red-ui-secondary-background, #f8f9fa);
             border-radius: 6px;
-            border: 1px solid #dee2e6;
+            border: 1px solid var(--red-ui-secondary-border-color, #dee2e6);
         }
         
         .tab-section h4 {
             margin: 0 0 15px 0;
-            color: #495057;
+            color: var(--red-ui-primary-text-color, #495057);
             font-size: 14px;
             font-weight: 600;
-            border-bottom: 1px solid #dee2e6;
+            border-bottom: 1px solid var(--red-ui-secondary-border-color, #dee2e6);
             padding-bottom: 8px;
         }
         
@@ -546,7 +547,7 @@ RED.nodes.registerType('iobout', {
                     </label>
                 </div>
 
-                <div id="history-config-panel" style="display: none; border: 1px solid #ddd; padding: 15px; border-radius: 5px; margin-top: 10px; background: #f9f9f9;">
+                <div id="history-config-panel" style="display: none; border: 1px solid var(--red-ui-secondary-border-color, #ddd); padding: 15px; border-radius: 5px; margin-top: 10px; background: var(--red-ui-secondary-background, #f9f9f9);">
                     
                     <div class="form-row">
                         <label for="node-input-historyAdapter"><i class="fa fa-database"></i> Target Adapter</label>
@@ -577,7 +578,7 @@ RED.nodes.registerType('iobout', {
                             <summary style="cursor: pointer; font-weight: bold;">
                                 <i class="fa fa-question-circle"></i> Available Settings
                             </summary>
-                            <div style="margin-top: 10px; padding: 10px; background: #f8f9fa; border-radius: 3px; font-size: 12px;">
+                            <div style="margin-top: 10px; padding: 10px; background: var(--red-ui-tertiary-background, #f8f9fa); border-radius: 3px; font-size: 12px;">
                                 <h5>Common Settings (all adapters):</h5>
                                 <ul style="margin: 5px 0; padding-left: 20px;">
                                     <li><code>changesOnly</code> (boolean) - Log only on value changes</li>
@@ -609,7 +610,7 @@ RED.nodes.registerType('iobout', {
 
                     <div class="form-row">
                         <label><i class="fa fa-eye"></i> Configuration Preview</label>
-                        <pre id="history-config-preview" style="background: #f8f9fa; padding: 10px; border-radius: 3px; font-size: 11px; max-height: 150px; overflow-y: auto; border: 1px solid #dee2e6;">Custom settings disabled</pre>
+                        <pre id="history-config-preview" style="background: var(--red-ui-form-input-background, #f8f9fa); color: var(--red-ui-primary-text-color, #333); padding: 10px; border-radius: 3px; font-size: 11px; max-height: 150px; overflow-y: auto; border: 1px solid var(--red-ui-form-input-border-color, #dee2e6);">Custom settings disabled</pre>
                     </div>
                 </div>
 

@@ -158,7 +158,7 @@ RED.nodes.registerType('iobsendto', {
         <select id="node-input-adapter" style="width: 100%;">
             <option value="">-- Select instance or use msg.instance --</option>
         </select>
-        <div style="margin-top: 5px; font-size: 12px; color: #666;">
+        <div style="margin-top: 5px; font-size: 12px; color: var(--red-ui-secondary-text-color, #666);">
             If no instance is selected, <code>msg.instance</code> will be used. For host commands, leave this empty and set <code>msg.host</code>; the node will use <code>sendToHost</code>.
         </div>
     </div>
@@ -171,7 +171,7 @@ RED.nodes.registerType('iobsendto', {
     <div class="form-row">
         <label for="node-input-message"><i class="icon-tag"></i> Static Message</label>
         <textarea id="node-input-message" rows="4" style="width:100%; font-family: monospace;" placeholder="Optional JSON message (leave empty to use msg.payload)"></textarea>
-        <div style="margin-top: 5px; font-size: 12px; color: #666;">
+        <div style="margin-top: 5px; font-size: 12px; color: var(--red-ui-secondary-text-color, #666);">
             If empty, <code>msg.payload</code> will be used as the message content
         </div>
     </div>

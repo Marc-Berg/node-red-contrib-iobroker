@@ -8,7 +8,7 @@ function loadSharedTreeView() {
         }
         
     const script = document.createElement('script');
-    script.src = 'iobroker/shared/iobroker-treeview.js?v=1.3.0';
+    script.src = 'iobroker/shared/iobroker-treeview.js?v=1.3.1';
         script.async = true;
         
         script.onload = () => {
@@ -107,7 +107,7 @@ RED.nodes.registerType('iobhistory', {
         }
 
         function showDefaultAdapterSuggestions() {
-            $('.adapter-list').html('<span style="color: #6c757d; font-style: italic;">Loading available adapters...</span>');
+            $('.adapter-list').html('<span style="color: var(--red-ui-secondary-text-color, #6c757d); font-style: italic;">Loading available adapters...</span>');
             showAdapterSuggestions();
         }
         
@@ -379,8 +379,8 @@ RED.nodes.registerType('iobhistory', {
             padding: 0;
             margin: 0 0 15px 0;
             display: flex;
-            border-bottom: 2px solid #ddd;
-            background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+            border-bottom: 2px solid var(--red-ui-secondary-border-color, #ddd);
+            background: var(--red-ui-secondary-background, #f8f9fa);
             border-radius: 6px 6px 0 0;
         }
         
@@ -389,8 +389,9 @@ RED.nodes.registerType('iobhistory', {
             text-align: center;
             cursor: pointer;
             padding: 12px 8px;
-            background: #f8f9fa;
-            border-right: 1px solid #ddd;
+            background: var(--red-ui-secondary-background, #f8f9fa);
+            color: var(--red-ui-primary-text-color, #333);
+            border-right: 1px solid var(--red-ui-secondary-border-color, #ddd);
             transition: all 0.2s ease;
             font-weight: 500;
             font-size: 13px;
@@ -406,11 +407,11 @@ RED.nodes.registerType('iobhistory', {
         }
         
         .node-config-tabs li:hover {
-            background: #e2e6ea;
+            background: var(--red-ui-tertiary-background, #e2e6ea);
         }
         
         .node-config-tabs li.active {
-            background: white;
+            background: var(--red-ui-primary-background, white);
             color: #007bff;
             border-bottom: 2px solid #007bff;
             font-weight: 600;
@@ -429,8 +430,8 @@ RED.nodes.registerType('iobhistory', {
         }
         
         .tab-section {
-            background: #f8f9fa;
-            border: 1px solid #dee2e6;
+            background: var(--red-ui-secondary-background, #f8f9fa);
+            border: 1px solid var(--red-ui-secondary-border-color, #dee2e6);
             border-radius: 6px;
             padding: 15px;
             margin-bottom: 15px;
@@ -438,10 +439,10 @@ RED.nodes.registerType('iobhistory', {
         
         .tab-section h4 {
             margin: 0 0 12px 0;
-            color: #495057;
+            color: var(--red-ui-primary-text-color, #495057);
             font-size: 14px;
             font-weight: 600;
-            border-bottom: 1px solid #dee2e6;
+            border-bottom: 1px solid var(--red-ui-secondary-border-color, #dee2e6);
             padding-bottom: 6px;
         }
         
@@ -456,8 +457,8 @@ RED.nodes.registerType('iobhistory', {
         .adapter-suggestions {
             margin-top: 8px;
             padding: 8px;
-            background-color: #f8f9fa;
-            border: 1px solid #dee2e6;
+            background-color: var(--red-ui-secondary-background, #f8f9fa);
+            border: 1px solid var(--red-ui-secondary-border-color, #dee2e6);
             border-radius: 4px;
             font-size: 12px;
         }
@@ -465,11 +466,11 @@ RED.nodes.registerType('iobhistory', {
             display: inline-block;
             margin: 2px 8px 2px 0;
             padding: 4px 8px;
-            background-color: #e9ecef;
-            border: 1px solid #ced4da;
+            background-color: var(--red-ui-tertiary-background, #e9ecef);
+            border: 1px solid var(--red-ui-secondary-border-color, #ced4da);
             border-radius: 3px;
             text-decoration: none;
-            color: #495057;
+            color: var(--red-ui-primary-text-color, #495057);
             font-size: 11px;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -501,15 +502,15 @@ RED.nodes.registerType('iobhistory', {
             opacity: 0.7;
         }
         .adapter-suggestions a.fallback {
-            background-color: #f8f9fa;
-            border-color: #dee2e6;
-            color: #6c757d;
+            background-color: var(--red-ui-secondary-background, #f8f9fa);
+            border-color: var(--red-ui-secondary-border-color, #dee2e6);
+            color: var(--red-ui-secondary-text-color, #6c757d);
             border-style: dashed;
         }
         
         .time-range-options {
-            background: white;
-            border: 1px solid #dee2e6;
+            background: var(--red-ui-form-input-background, white);
+            border: 1px solid var(--red-ui-form-input-border-color, #dee2e6);
             border-radius: 4px;
             padding: 10px;
             margin-top: 8px;
@@ -532,13 +533,13 @@ RED.nodes.registerType('iobhistory', {
         
         .checkbox-help {
             margin-top: 4px;
-            color: #6c757d;
+            color: var(--red-ui-secondary-text-color, #6c757d);
             font-size: 12px;
         }
         
         .timezone-help {
             margin-top: 4px;
-            color: #6c757d;
+            color: var(--red-ui-secondary-text-color, #6c757d);
             font-size: 12px;
         }
     </style>
@@ -571,7 +572,7 @@ RED.nodes.registerType('iobhistory', {
                     <label for="node-input-historyAdapter"><i class="icon-tag"></i> Adapter Instance</label>
                     <input type="text" id="node-input-historyAdapter" placeholder="e.g. history.0, sql.1, influxdb.2">
                     <div class="adapter-suggestions" style="display: none;">
-                        <span style="font-size: 12px; color: #666;">Available adapters: </span>
+                        <span style="font-size: 12px; color: var(--red-ui-secondary-text-color, #666);">Available adapters: </span>
                         <span class="adapter-list" style="font-size: 12px;"></span>
                     </div>
                 </div>
@@ -689,13 +690,13 @@ RED.nodes.registerType('iobhistory', {
                 <div class="form-row aggregate-option" id="percentile-config" style="display: none;">
                     <label for="node-input-percentile"><i class="icon-tag"></i> Percentile</label>
                     <input type="number" id="node-input-percentile" style="width: 100px;" min="0" max="100" value="50">
-                    <span style="margin-left: 5px; font-size: 12px; color: #666;">% (0-100)</span>
+                    <span style="margin-left: 5px; font-size: 12px; color: var(--red-ui-secondary-text-color, #666);">% (0-100)</span>
                 </div>
                 
                 <div class="form-row aggregate-option" id="quantile-config" style="display: none;">
                     <label for="node-input-quantile"><i class="icon-tag"></i> Quantile</label>
                     <input type="number" id="node-input-quantile" style="width: 100px;" min="0" max="1" step="0.01" value="0.5">
-                    <span style="margin-left: 5px; font-size: 12px; color: #666;">(0-1)</span>
+                    <span style="margin-left: 5px; font-size: 12px; color: var(--red-ui-secondary-text-color, #666);">(0-1)</span>
                 </div>
                 
                 <div class="form-row aggregate-option" id="integral-config" style="display: none;">
@@ -714,7 +715,7 @@ RED.nodes.registerType('iobhistory', {
                 <div class="form-row">
                     <label for="node-input-maxEntries"><i class="icon-list"></i> Max Entries</label>
                     <input type="number" id="node-input-maxEntries" style="width: 100px;" min="1" max="100000">
-                    <span style="margin-left: 5px; font-size: 12px; color: #666;">Default: 2000</span>
+                    <span style="margin-left: 5px; font-size: 12px; color: var(--red-ui-secondary-text-color, #666);">Default: 2000</span>
                 </div>
             </div>
         </div>
@@ -780,7 +781,7 @@ RED.nodes.registerType('iobhistory', {
                 <div class="form-row" id="custom-format-config" style="display: none;">
                     <label for="node-input-customTimeFormat"><i class="icon-clock-o"></i> Custom Format</label>
                     <input type="text" id="node-input-customTimeFormat" style="width: 200px;" placeholder="DD.MM.YYYY HH:mm:ss">
-                    <div style="margin-top: 4px; color: #6c757d; font-size: 12px;">
+                    <div style="margin-top: 4px; color: var(--red-ui-secondary-text-color, #6c757d); font-size: 12px;">
                         Format examples: DD.MM.YYYY HH:mm:ss, MM/DD/YYYY h:mm A, YYYY-MM-DD HH:mm, DD/MM/YY HH:mm
                     </div>
                 </div>
