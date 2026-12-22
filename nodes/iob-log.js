@@ -166,10 +166,12 @@ module.exports = function (RED) {
                     settings.logLevel
                 );
 
-                node.isSubscribed = true;
-
-                setStatus("green", "dot", `Monitoring (${settings.logLevel}+)`);
-                node.isInitialized = true;
+                if (node.isSubscribed) {
+                    setStatus("green", "dot", `Monitoring (${settings.logLevel}+)`);
+                    node.isInitialized = true;
+                } else {
+                    setStatus("yellow", "ring", "Waiting for subscription...");
+                }
 
             } catch (error) {
                 const errorMsg = error.message || 'Unknown error';
@@ -191,17 +193,7 @@ module.exports = function (RED) {
             node.isSubscribed = false;
 
             try {
-                const connectionStatus = connectionManager.getConnectionStatus ?
-                    connectionManager.getConnectionStatus(settings.serverId) : null;
-
-                if (connectionStatus && connectionStatus.ready && !connectionManager.destroyed) {
-                    await connectionManager.unsubscribeFromLiveLogs(
-                        settings.nodeId,
-                        settings.serverId
-                    );
-                } else {
-                    node.debug(`Skipping log unsubscribe for ${settings.nodeId} - connection not ready or manager destroyed`);
-                }
+                await connectionManager.unsubscribeFromLiveLogs(settings.nodeId, settings.serverId);
 
                 node.status({});
 

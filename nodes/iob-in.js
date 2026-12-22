@@ -703,10 +703,12 @@ module.exports = function (RED) {
 
                 await subscribeToStates();
 
-                node.isSubscribed = true;
-
-                updateStatusWithValue();
-                node.isInitialized = true;
+                if (node.isSubscribed) {
+                    updateStatusWithValue();
+                    node.isInitialized = true;
+                } else {
+                    setStatus("yellow", "ring", "Waiting for subscription...");
+                }
 
             } catch (error) {
                 const errorMsg = error.message || 'Unknown error';

@@ -128,15 +128,17 @@ module.exports = function (RED) {
                     globalConfig
                 );
 
-                node.isSubscribed = true;
-
                 const patternInfo = isWildcardPattern
                     ? `wildcard pattern: ${objectPattern}`
                     : `single object: ${objectPattern}`;
 
 
-                setStatus("green", "dot", isWildcardPattern ? `Pattern: ${objectPattern}` : "Ready");
-                node.isInitialized = true;
+                if (node.isSubscribed) {
+                    setStatus("green", "dot", isWildcardPattern ? `Pattern: ${objectPattern}` : "Ready");
+                    node.isInitialized = true;
+                } else {
+                    setStatus("yellow", "ring", "Waiting for subscription...");
+                }
 
             } catch (error) {
                 const errorMsg = error.message || 'Unknown error';

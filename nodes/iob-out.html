@@ -111,7 +111,7 @@ RED.nodes.registerType('iobout', {
                     populateInstances([]);
                     return;
                 }
-                const serverId = `${serverNode.iobhost}:${serverNode.iobport}`;
+                const serverId = serverNode.id ? `profile:${serverNode.id}` : `${serverNode.iobhost}:${serverNode.iobport}`;
                 const url = `/iobroker/ws/instances/${encodeURIComponent(serverId)}`;
                 $.ajax({ url, method: 'GET', timeout: 15000, dataType: 'json', cache: false })
                     .done(function(resp){

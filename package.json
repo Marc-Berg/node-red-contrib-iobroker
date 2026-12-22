@@ -25,6 +25,9 @@
   "engines": {
     "node": ">=14.0.0"
   },
+  "scripts": {
+    "test": "node test/core.js"
+  },
   "dependencies": {
     "dayjs": "^1.11.23",
     "express": "^4.22.3",
@@ -36,6 +39,7 @@
     "nodes/icons/*.svg",
     "lib/**/*.js",
     "shared/*.js",
+    "test/*.js",
     "examples/*.json",
     "README.md",
     "README.de.md",

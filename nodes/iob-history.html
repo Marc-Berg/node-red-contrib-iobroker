@@ -118,7 +118,7 @@ RED.nodes.registerType('iobhistory', {
                 return;
             }
             
-            const serverId = `${serverNode.iobhost}:${serverNode.iobport}`;
+            const serverId = serverNode.id ? `profile:${serverNode.id}` : `${serverNode.iobhost}:${serverNode.iobport}`;
             console.log('Loading history adapters from:', serverId);
             
             $.ajax({

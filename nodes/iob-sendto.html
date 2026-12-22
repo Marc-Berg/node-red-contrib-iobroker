@@ -83,7 +83,7 @@ RED.nodes.registerType('iobsendto', {
                 return;
             }
             
-            const serverId = `${serverNode.iobhost}:${serverNode.iobport}`;
+            const serverId = serverNode.id ? `profile:${serverNode.id}` : `${serverNode.iobhost}:${serverNode.iobport}`;
             
             const url = `/iobroker/ws/instances/${encodeURIComponent(serverId)}`;
             $.ajax({

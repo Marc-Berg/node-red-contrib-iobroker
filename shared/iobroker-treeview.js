@@ -633,7 +633,7 @@
             const serverNode = RED.nodes.node(serverInput.val());
             if (!serverNode) return showStatus('error', 'No server selected');
             
-            const serverId = `${serverNode.iobhost}:${serverNode.iobport}`;
+            const serverId = serverNode.id ? `profile:${serverNode.id}` : `${serverNode.iobhost}:${serverNode.iobport}`;
             currentServerId = serverId;
             
             if (!forceRefresh) {

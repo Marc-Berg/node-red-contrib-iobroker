@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### **Improved**
+- Isolated connections and subscriptions by `iob-config` profile, including profiles sharing the same host and port
+
+### **Fixed**
+- Improved connection recovery and subscription cleanup, queue timeouts, OAuth cleanup, and write-timeout verification
+
 ## [1.5.3] - 2026-12-22
 
 ### **Improved**
