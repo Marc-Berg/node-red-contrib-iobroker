@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.6.0-beta.1] - 2026-12-22
 
 ### **Improved**
 - Isolated connections and subscriptions by `iob-config` profile, including profiles sharing the same host and port
