@@ -2,6 +2,9 @@
 
 ## [1.6.0-beta.2] - 2026-12-23
 
+### **Important: Updating from 1.5.3**
+- After updating, restart Node-RED and fully reload the editor before opening nodes or deploying changes. Otherwise, a saved instance selection may be cleared.
+
 ### **Fixed**
 - Preserve the configured sendTo instance when the editor cannot load the instance list
 
