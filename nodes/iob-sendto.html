@@ -26,19 +26,20 @@ RED.nodes.registerType('iobsendto', {
     },
     
     oneditprepare: function() {
-        const node = this;
         const serverInput = $('#node-input-server');
         const adapterSelect = $('#node-input-adapter');
+        let instanceRequest = 0;
         window.ioBrokerEditorUtils.autoSelectSingleServerConfig(RED, this, serverInput);
-        
-        initializeAdapterDropdown();
-        
+
         const currentAdapter = this.adapter;
         if (currentAdapter && currentAdapter.trim() !== '') {
+            $('<option>').attr('data-iob-current', 'true').val(currentAdapter).text(currentAdapter).appendTo(adapterSelect);
             adapterSelect.val(currentAdapter);
         } else {
             adapterSelect.val('');
         }
+
+        initializeAdapterDropdown();
         
         $('#node-input-waitForResponse').on('change', function() {
             const isChecked = $(this).prop('checked');
@@ -58,6 +59,12 @@ RED.nodes.registerType('iobsendto', {
         $('#no-response-info').toggle(!waitForResponseChecked);
         
     function cleanupAdapterDropdown() {
+            const selected = adapterSelect.val();
+            if (selected) {
+                adapterSelect.find('option[data-iob-current]').remove();
+                $('<option>').attr('data-iob-current', 'true').val(selected).text(selected).appendTo(adapterSelect);
+                adapterSelect.val(selected);
+            }
             adapterSelect.find('optgroup').remove();
             adapterSelect.find('option:contains("Loading")').remove();
         }
@@ -67,16 +74,18 @@ RED.nodes.registerType('iobsendto', {
         }
         
         function initializeAdapterDropdown() {
+            const request = ++instanceRequest;
             cleanupAdapterDropdown();
             
             $('<option value="" disabled>Loading instances...</option>').insertAfter(getEmptyOption());
             
             setTimeout(() => {
-                loadAvailableInstances();
+                loadAvailableInstances(request);
             }, 1000);
         }
         
-        function loadAvailableInstances() {
+        function loadAvailableInstances(request) {
+            if (request !== instanceRequest) return;
             const serverNode = RED.nodes.node(serverInput.val());
             if (!serverNode) {
                 cleanupAdapterDropdown();
@@ -93,6 +102,7 @@ RED.nodes.registerType('iobsendto', {
                 dataType: 'json',
                 cache: false
             }).done(function(response) {
+                if (request !== instanceRequest) return;
                 if (response && Array.isArray(response.adapters)) {
                     const instances = response.adapters.map(i => ({
                         name: i.name,
@@ -102,16 +112,18 @@ RED.nodes.registerType('iobsendto', {
                     populateInstanceDropdown(instances);
                 } else {
                     cleanupAdapterDropdown();
+                    RED.notify('Failed to load ioBroker instances.', { type: 'warning' });
                 }
             }).fail(function() {
+                if (request !== instanceRequest) return;
                 cleanupAdapterDropdown();
+                RED.notify('Failed to load ioBroker instances.', { type: 'warning' });
             });
         }
         
         
     function populateInstanceDropdown(instances) {
-            console.log('🔍 populateInstanceDropdown called with', instances.length, 'instances');
-            
+            const selected = adapterSelect.val();
             adapterSelect.find('option:contains("Loading")').remove();
             cleanupAdapterDropdown();
             
@@ -121,16 +133,16 @@ RED.nodes.registerType('iobsendto', {
                     instanceGroup.append($('<option></option>').attr('value', instance.name).text(instance.name));
                 });
                 instanceGroup.insertAfter(getEmptyOption());
-                console.log('✅ Added instance group with', instances.length, 'instances');
             }
             
-            const currentAdapter = node.adapter;
-            if (currentAdapter && instances.find(i => i.name === currentAdapter)) {
-                adapterSelect.val(currentAdapter);
+            if (selected && instances.find(i => i.name === selected)) {
+                adapterSelect.find('option[data-iob-current]').remove();
             }
+            adapterSelect.val(selected || '');
         }
         
         serverInput.on('change', function() {
+            instanceRequest++;
             cleanupAdapterDropdown();
             
             setTimeout(() => {

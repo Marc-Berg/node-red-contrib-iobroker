@@ -6,6 +6,8 @@ const StateHandler = require('../lib/client/state-handler');
 const { WebSocketServer } = require('ws');
 const net = require('net');
 const http = require('http');
+const fs = require('fs');
+const vm = require('vm');
 const AuthManager = require('../lib/client/auth-manager');
 const OperationManager = require('../lib/manager/operation-manager');
 
@@ -119,6 +121,129 @@ test('profiles on the same host and port have isolated server identities', () =>
         iobport: 8081
     });
     assert.strictEqual(legacy, '127.0.0.1:8081');
+});
+
+test('sendTo editor preserves the selected instance while loading or when loading fails', () => {
+    const options = [{ value: '', kind: 'empty' }];
+    const select = { value: '', events: {} };
+    const server = { value: 'server-a', events: {} };
+    const timers = [];
+    const requests = [];
+    const notices = [];
+    let definition;
+
+    function wrap(element) {
+        return {
+            val(value) {
+                if (arguments.length === 0) return element.value;
+                element.value = element === select && !options.some(o => o.value === value) ? null : value;
+                return this;
+            },
+            attr(key, value) { element[key] = value; return this; },
+            text(value) { element.text = value; return this; },
+            appendTo() { options.push(element); return this; },
+            append(child) {
+                child.element.kind = 'group-option';
+                element.children.push(child.element);
+                return this;
+            },
+            insertAfter() {
+                if (element.kind === 'group') options.push(...element.children);
+                else options.push(element);
+                return this;
+            },
+            find(selector) {
+                return {
+                    remove() {
+                        for (let i = options.length - 1; i >= 0; i--) {
+                            const o = options[i];
+                            if ((selector === 'optgroup' && o.kind === 'group-option') ||
+                                (selector === 'option[data-iob-current]' && o['data-iob-current']) ||
+                                (selector === 'option:contains("Loading")' && o.kind === 'loading')) {
+                                options.splice(i, 1);
+                            }
+                        }
+                        if (!options.some(o => o.value === select.value)) select.value = '';
+                    }
+                };
+            },
+            on(name, handler) { element.events[name] = handler; return this; },
+            prop() { return false; },
+            toggle() { return this; },
+            hide() { return this; },
+            element
+        };
+    }
+
+    function $(selector) {
+        if (selector === '#node-input-adapter') return wrap(select);
+        if (selector === '#node-input-server') return wrap(server);
+        if (selector.startsWith('<optgroup')) return wrap({ kind: 'group', children: [] });
+        if (selector.startsWith('<option')) {
+            const kind = selector.includes('Loading') ? 'loading' : 'option';
+            return wrap({ kind, value: '' });
+        }
+        return wrap({ events: {} });
+    }
+    $.ajax = () => {
+        const request = {};
+        requests.push(request);
+        return {
+            done(handler) { request.done = handler; return this; },
+            fail(handler) { request.fail = handler; return this; }
+        };
+    };
+    const html = fs.readFileSync(require.resolve('../nodes/iob-sendto.html'), 'utf8');
+    const script = html.match(/<script type="text\/javascript">([\s\S]*?)<\/script>/)[1];
+    const RED = {
+        nodes: {
+            registerType(name, config) { definition = config; },
+            node(id) { return { id }; }
+        },
+        notify(message) { notices.push(message); }
+    };
+    vm.runInNewContext(script, {
+        RED, $, console,
+        window: { ioBrokerEditorUtils: { autoSelectSingleServerConfig() {} } },
+        setTimeout(callback) { timers.push(callback); }
+    });
+
+    definition.oneditprepare.call({ adapter: 'influxdb.0' });
+    assert.strictEqual(select.value, 'influxdb.0');
+    timers.shift()();
+    requests[0].fail();
+    assert.strictEqual(select.value, 'influxdb.0');
+    assert.strictEqual(notices.length, 1);
+
+    server.events.change();
+    timers.shift()();
+    timers.shift()();
+    requests[1].done({ adapters: [{ name: 'other.0' }] });
+    assert.strictEqual(select.value, 'influxdb.0');
+
+    server.events.change();
+    timers.shift()();
+    timers.shift()();
+    requests[2].done({ adapters: [{ name: 'influxdb.0' }, { name: 'other.0' }] });
+    assert.strictEqual(select.value, 'influxdb.0');
+    wrap(select).val('other.0');
+    server.events.change();
+    timers.shift()();
+    timers.shift()();
+    wrap(select).val('');
+    requests[3].done({ adapters: [{ name: 'other.0' }] });
+    assert.strictEqual(select.value, '');
+
+    server.events.change();
+    timers.shift()();
+    timers.shift()();
+    server.events.change();
+    timers.shift()();
+    timers.shift()();
+    requests[5].done({ adapters: [{ name: 'new.0' }] });
+    wrap(select).val('new.0');
+    requests[4].done({ adapters: [{ name: 'old.0' }] });
+    assert.strictEqual(select.value, 'new.0');
 });
 
 test('write timeouts are classified by read-back verification', async () => {

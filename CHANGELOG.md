@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.6.0-beta.2] - 2026-12-23
+
+### **Fixed**
+- Preserve the configured sendTo instance when the editor cannot load the instance list
+
 ## [1.6.0-beta.1] - 2026-12-22
 
 ### **Improved**
